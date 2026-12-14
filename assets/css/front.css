@@ -1,0 +1,133 @@
+/* Megop Inline Related Content – front-end styles.
+   Colors and sizes come from CSS variables set inline by the plugin. */
+.megop-irc{
+	--mirc-accent:#dc661e;--mirc-accent-rgb:220,102,30;--mirc-hover:#e4a039;--mirc-hover-rgb:228,160,57;
+	--mirc-title:#003a4d;--mirc-title-rgb:0,58,77;--mirc-title-hover:#7a121c;--mirc-bg:#ffffff;
+	--mirc-label-text:#ffffff;--mirc-radius:12px;--mirc-scale:1;--mirc-mt:1.5em;--mirc-mb:1.5em;
+	--mirc-ground:var(--mirc-bg);--mirc-ink:var(--mirc-title);--mirc-ink-hover:var(--mirc-title-hover);
+	--mirc-ring:rgba(var(--mirc-accent-rgb),.55);
+	box-sizing:border-box;display:block;clear:both;
+	margin:var(--mirc-mt) 0 var(--mirc-mb);
+	font-family:inherit;font-size:calc(1em * var(--mirc-scale));line-height:var(--mirc-lh,1.5);
+	color:var(--mirc-ink);
+}
+.megop-irc *,.megop-irc *::before,.megop-irc *::after{box-sizing:inherit}
+.megop-irc a.megop-irc__link,.megop-irc a.megop-irc__link:visited{
+	display:flex;align-items:center;gap:1em;
+	text-decoration:none!important;color:inherit;
+	background:var(--mirc-ground);
+	border:1px solid rgba(var(--mirc-title-rgb),.12);
+	border-inline-start:4px solid var(--mirc-accent);
+	border-radius:var(--mirc-radius);
+	padding:.9em 1.1em;
+	transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+	outline:none;
+}
+.megop-irc--shadow a.megop-irc__link{box-shadow:0 8px 22px -12px rgba(var(--mirc-title-rgb),.35)}
+.megop-irc a.megop-irc__link:hover,.megop-irc a.megop-irc__link:focus-visible{
+	border-color:rgba(var(--mirc-hover-rgb),.7);
+	border-inline-start-color:var(--mirc-hover);
+	transform:translateY(-2px);
+	box-shadow:0 12px 26px -12px rgba(var(--mirc-title-rgb),.4);
+}
+.megop-irc a.megop-irc__link:focus-visible{box-shadow:0 0 0 3px var(--mirc-ring)}
+.megop-irc__body{display:flex;flex-direction:column;justify-content:center;gap:.25em;min-width:0;flex:1 1 auto}
+.megop-irc__label{
+	display:inline-flex;align-self:flex-start;align-items:center;
+	background:var(--mirc-accent);color:var(--mirc-label-text);
+	font-size:.78em;font-weight:700;letter-spacing:.01em;line-height:1;
+	padding:.42em .7em;border-radius:calc(var(--mirc-radius) / 1.5);
+	transition:background-color .2s ease;
+}
+.megop-irc a.megop-irc__link:hover .megop-irc__label{background:var(--mirc-hover)}
+.megop-irc__title{
+	display:block;font-weight:var(--mirc-weight,700);font-size:1.05em;line-height:var(--mirc-lh,1.45);color:var(--mirc-ink);
+	transition:color .2s ease;
+}
+.megop-irc a.megop-irc__link:hover .megop-irc__title{color:var(--mirc-ink-hover)}
+.megop-irc__meta{font-size:.8em;opacity:.75}
+.megop-irc__excerpt{font-size:.88em;line-height:1.6;opacity:.85}
+/* The thumbnail keeps its own ratio: it must never be stretched by the height
+   of the title next to it, or a wide image turns into a cropped vertical strip
+   on narrow screens. */
+.megop-irc__media{flex:0 0 30%;width:30%;max-width:200px;min-width:96px;align-self:center;display:block;overflow:hidden;border-radius:calc(var(--mirc-radius) / 1.5)}
+.megop-irc__media img,.megop-irc img.megop-irc__img{display:block;width:100%;height:auto;max-width:100%;object-fit:cover;aspect-ratio:var(--mirc-thumb-ratio,16/9);margin:0;border:0;border-radius:0;transition:transform .35s ease}
+.megop-irc a.megop-irc__link:hover .megop-irc__media img{transform:scale(1.04)}
+.megop-irc__arrow{display:flex;align-items:center;color:var(--mirc-accent);flex:0 0 auto;transition:color .2s ease,transform .2s ease}
+.megop-irc a.megop-irc__link:hover .megop-irc__arrow{color:var(--mirc-hover);transform:translateX(3px)}
+[dir="rtl"] .megop-irc__svg,.rtl .megop-irc__svg{transform:scaleX(-1)}
+[dir="rtl"] .megop-irc a.megop-irc__link:hover .megop-irc__arrow,.rtl .megop-irc a.megop-irc__link:hover .megop-irc__arrow{transform:translateX(-3px)}
+
+/* line: no image, compact */
+.megop-irc--line a.megop-irc__link{padding:.75em 1em;background:rgba(var(--mirc-accent-rgb),.06)}
+.megop-irc--line .megop-irc__body{flex-direction:row;align-items:center;gap:.7em;flex-wrap:wrap}
+.megop-irc--line .megop-irc__title{font-size:1em}
+
+/* button: title + call-to-action pill */
+.megop-irc--button a.megop-irc__link{align-items:center}
+.megop-irc--button .megop-irc__body{flex-direction:row;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.megop-irc__btn{
+	display:inline-flex;align-items:center;gap:.4em;white-space:nowrap;
+	background:var(--mirc-accent);color:var(--mirc-label-text);
+	font-weight:700;font-size:.9em;padding:.55em 1em;border-radius:999px;
+	transition:background-color .2s ease,transform .2s ease;
+}
+.megop-irc a.megop-irc__link:hover .megop-irc__btn{background:var(--mirc-hover);transform:translateX(-2px)}
+[dir="rtl"] .megop-irc a.megop-irc__link:hover .megop-irc__btn,.rtl .megop-irc a.megop-irc__link:hover .megop-irc__btn{transform:translateX(2px)}
+
+/* bar: gradient band with light text */
+.megop-irc--bar a.megop-irc__link,.megop-irc--bar a.megop-irc__link:visited{
+	background:linear-gradient(100deg,var(--mirc-accent),var(--mirc-hover));
+	border-color:transparent;color:#fff;
+}
+.megop-irc--bar .megop-irc__title{color:#fff}
+.megop-irc--bar a.megop-irc__link:hover .megop-irc__title{color:#fff;text-decoration:underline;text-underline-offset:.2em}
+.megop-irc--bar .megop-irc__label{background:rgba(255,255,255,.22);color:#fff}
+.megop-irc--bar a.megop-irc__link:hover .megop-irc__label{background:rgba(255,255,255,.32)}
+.megop-irc--bar .megop-irc__arrow,.megop-irc--bar a.megop-irc__link:hover .megop-irc__arrow{color:#fff}
+.megop-irc--bar .megop-irc__meta,.megop-irc--bar .megop-irc__excerpt{color:#fff;opacity:.9}
+
+/* multi-link boxes */
+.megop-irc--multi{
+	background:var(--mirc-ground);border:1px solid rgba(var(--mirc-title-rgb),.12);
+	border-inline-start:4px solid var(--mirc-accent);border-radius:var(--mirc-radius);padding:.9em 1.1em;
+}
+.megop-irc--multi.megop-irc--shadow{box-shadow:0 8px 22px -12px rgba(var(--mirc-title-rgb),.35)}
+.megop-irc__label--group{margin-bottom:.6em}
+.megop-irc__list{list-style:none;margin:0;padding:0;display:grid;gap:.6em}
+.megop-irc__item{margin:0;padding:0}
+.megop-irc--multi a.megop-irc__link{border:0;border-radius:calc(var(--mirc-radius) / 1.5);padding:.5em .6em;background:rgba(var(--mirc-accent-rgb),.05);box-shadow:none}
+.megop-irc--multi a.megop-irc__link:hover{transform:none;background:rgba(var(--mirc-hover-rgb),.14);box-shadow:none}
+.megop-irc--multi .megop-irc__media{flex-basis:22%;width:22%;max-width:150px;min-width:72px}
+
+/* dark mode (automatic) */
+@media (prefers-color-scheme:dark){
+	.megop-irc--dark-auto{--mirc-ground:var(--mirc-title);--mirc-ink:#ffffff;--mirc-ink-hover:var(--mirc-hover)}
+	.megop-irc--dark-auto a.megop-irc__link{border-color:rgba(255,255,255,.14)}
+	.megop-irc--dark-auto.megop-irc--line a.megop-irc__link{background:rgba(var(--mirc-accent-rgb),.18)}
+	.megop-irc--dark-auto.megop-irc--multi{background:var(--mirc-title);border-color:rgba(255,255,255,.14)}
+}
+
+/* small screens: the title needs the room, so the thumbnail gives some back */
+@media (max-width:560px){
+	.megop-irc a.megop-irc__link{gap:.7em;padding:.75em .8em}
+	.megop-irc__media{flex-basis:32%;width:32%;max-width:32%;min-width:82px}
+	.megop-irc--multi .megop-irc__media{flex-basis:26%;width:26%;max-width:26%;min-width:70px}
+	.megop-irc__label{font-size:.74em;padding:.38em .6em}
+	.megop-irc--button .megop-irc__body{flex-direction:column;align-items:flex-start;gap:.6em}
+	.megop-irc--button .megop-irc__btn{align-self:stretch;justify-content:center}
+}
+@media (max-width:430px){
+	/* Two columns of text and an arrow do not fit next to a picture. */
+	.megop-irc__arrow{display:none}
+	.megop-irc a.megop-irc__link{gap:.6em;padding:.7em .75em}
+	.megop-irc__media{flex-basis:36%;width:36%;max-width:36%;min-width:76px}
+	.megop-irc__excerpt{display:none}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+	.megop-irc a.megop-irc__link,.megop-irc__label,.megop-irc__title,.megop-irc__media img,.megop-irc__arrow,.megop-irc__btn{transition:none}
+	.megop-irc a.megop-irc__link:hover{transform:none}
+	.megop-irc a.megop-irc__link:hover .megop-irc__media img,.megop-irc a.megop-irc__link:hover .megop-irc__arrow,.megop-irc a.megop-irc__link:hover .megop-irc__btn{transform:none}
+}
